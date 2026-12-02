@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CYRUS</string>
+    <string name="title_activity_main">CYRUS</string>
+    <string name="package_name">com.cyrus.app</string>
+    <string name="custom_url_scheme">com.cyrus.app</string>
+</resources>
