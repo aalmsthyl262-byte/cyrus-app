@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@import "@fontsource/noto-kufi-arabic/arabic-500.css";
+@import "@fontsource/noto-kufi-arabic/arabic-700.css";
+@import "@fontsource/noto-kufi-arabic/latin-500.css";
+@import "@fontsource/noto-kufi-arabic/latin-700.css";
+@import "@fontsource/noto-sans-arabic/arabic-400.css";
+@import "@fontsource/noto-sans-arabic/arabic-500.css";
+@import "@fontsource/noto-sans-arabic/arabic-600.css";
+@import "@fontsource/noto-sans-arabic/latin-400.css";
+@import "@fontsource/noto-sans-arabic/latin-500.css";
+
+@theme {
+  --font-sans: "Noto Sans Arabic", "Segoe UI", Tahoma, "Noto Sans", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  --color-void: #000000;
+  --accent: #38e1ff;
+  --accent-2: #1e5bff;
+  --accent-deep: #061a4a;
+  --color-navy-950: #040a1a;
+  --color-navy-900: #071330;
+  --color-navy-800: #0c1d47;
+  --color-holo-400: #38e1ff;
+  --color-holo-500: #22d3ee;
+  --color-holo-600: #1e5bff;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(1100px 700px at 78% -10%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 60%),
+      radial-gradient(900px 600px at 10% 110%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 60%),
+      #000000;
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(56, 225, 255, 0.7);
+    outline-offset: 2px;
+  }
+}
+
+/* The Latin wordmark always reads CYRUS. */
+.wordmark {
+  font-family: var(--font-display);
+  letter-spacing: 0.32em;
+  background: linear-gradient(120deg, #ffffff 0%, var(--accent) 45%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(148, 197, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(10, 20, 48, 0.92), rgba(5, 11, 28, 0.92));
+  border: 1px solid rgba(148, 197, 255, 0.16);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.holo-ring {
+  box-shadow:
+    0 0 0 1px rgba(56, 225, 255, 0.18),
+    0 0 28px -6px rgba(34, 211, 238, 0.35);
+}
+
+/* Subtle animated grid used behind the orb stage. */
+.stage-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.25) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.4);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring,
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+/* Accent theme: remap the cyan utility palette to the chosen glow color */
+[data-accent]:not([data-accent='blue']) .bg-cyan-500 { background-color: var(--accent) !important; }
+[data-accent]:not([data-accent='blue']) .bg-cyan-400 { background-color: var(--accent) !important; }
+[data-accent]:not([data-accent='blue']) .text-cyan-100, [data-accent]:not([data-accent='blue']) .text-cyan-200, [data-accent]:not([data-accent='blue']) .text-cyan-300 { color: var(--accent) !important; }
+[data-accent]:not([data-accent='blue']) .border-cyan-300\/20, [data-accent]:not([data-accent='blue']) .border-cyan-400\/60 { border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important; }
+[data-accent]:not([data-accent='blue']) .accent-cyan-400 { accent-color: var(--accent) !important; }
+.liquid-frame { background: #000; }
+@keyframes wave-drift { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+.animate-wave { animation: wave-drift 9s ease-in-out infinite; }
